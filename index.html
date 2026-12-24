@@ -1512,7 +1512,8 @@
     });
 
     async function refreshAdminAll() {
-      const [letters, replies, postcards] = await Promise.all([fetchAllLettersAdmin(), fetchAllRepliesAdmin(), fetchPostcards(100)]);
+      try {
+        const [letters, replies, postcards] = await Promise.all([fetchAllLettersAdmin(), fetchAllRepliesAdmin(), fetchPostcards(100)]);
       const lWrap = document.getElementById("admin-letters-list");
       lWrap.innerHTML = "";
       letters.forEach((item) => {
@@ -1592,6 +1593,14 @@
           showToast("刪除失敗，請確認 Supabase postcards 的 DELETE 權限");
         }
       });
+
+          pWrap.appendChild(div);
+        });
+      } catch (err) {
+        console.error("refreshAdminAll:", err);
+        showToast("載入後台資料失敗，請檢查 Console");
+      }
+    }
 
     document.getElementById("cancel-edit-letter-btn").addEventListener("click", () => {
       document.getElementById("edit-letter-id").value = "";
