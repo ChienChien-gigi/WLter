@@ -388,7 +388,6 @@
       color: var(--paper-cream);
       text-align: center;
       white-space: pre-wrap;
-      /* 預設淡出，進入螢幕中央時加上 .is-visible 漸顯 */
       opacity: 0.08;
       transform: translateY(24px) scale(0.98);
       transition: opacity 0.95s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
@@ -480,7 +479,6 @@
       margin-top: 4px;
     }
 
-    /* 橫向滑動軌道 */
     .postcard-track {
       width: 100%;
       display: flex;
@@ -492,15 +490,12 @@
       scrollbar-width: thin;
       scrollbar-color: rgba(217, 160, 91, 0.4) transparent;
     }
-    .postcard-track::-webkit-scrollbar {
-      height: 6px;
-    }
+    .postcard-track::-webkit-scrollbar { height: 6px; }
     .postcard-track::-webkit-scrollbar-thumb {
       background: rgba(217, 160, 91, 0.45);
       border-radius: 99px;
     }
 
-    /* 單張復古手繪明信片 */
     .postcard-item {
       flex: 0 0 250px;
       min-height: 158px;
@@ -517,9 +512,7 @@
       color: var(--ink-dark);
       transition: transform 0.25s ease;
     }
-    .postcard-item:hover {
-      transform: translateY(-4px) rotate(0deg);
-    }
+    .postcard-item:hover { transform: translateY(-4px) rotate(0deg); }
     .postcard-stamp {
       position: absolute;
       top: 12px;
@@ -552,7 +545,6 @@
       align-items: center;
     }
 
-    /* 底部匿名祝福表單（嚴格限制 30 字） */
     .wall-composer-wrap {
       width: 100%;
       max-width: 620px;
@@ -603,9 +595,7 @@
       overflow: hidden;
       touch-action: none;
     }
-    #scatter-overlay.active {
-      display: block;
-    }
+    #scatter-overlay.active { display: block; }
     .scatter-back-btn {
       position: fixed;
       top: 18px;
@@ -669,9 +659,7 @@
       z-index: 150;
       display: none;
     }
-    #scatter-backdrop.active {
-      display: block;
-    }
+    #scatter-backdrop.active { display: block; }
 
     /* =====================================================================
        【11. 彈跳視窗（管理員驗證框 & 後台面板）】
@@ -687,9 +675,7 @@
       justify-content: center;
       padding: 20px;
     }
-    .modal-overlay.active {
-      display: flex;
-    }
+    .modal-overlay.active { display: flex; }
     .modal-box {
       width: 100%;
       max-width: 420px;
@@ -724,9 +710,7 @@
       cursor: pointer;
       padding: 4px;
     }
-    .icon-close-btn:hover {
-      color: var(--ink-dark);
-    }
+    .icon-close-btn:hover { color: var(--ink-dark); }
 
     .admin-tabs {
       display: flex;
@@ -751,12 +735,8 @@
       color: var(--paper-cream);
       border-color: var(--accent-pine);
     }
-    .admin-panel {
-      display: none;
-    }
-    .admin-panel.active {
-      display: block;
-    }
+    .admin-panel { display: none; }
+    .admin-panel.active { display: block; }
     .admin-list {
       display: flex;
       flex-direction: column;
@@ -794,7 +774,6 @@
       color: #6E4A1E;
     }
 
-    /* 輕量提示吐司訊息 */
     #toast {
       position: fixed;
       bottom: 28px;
@@ -815,7 +794,6 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
-
 
     :focus-visible {
       outline: 2px solid var(--accent-amber);
@@ -849,77 +827,49 @@
       }
     }
   </style>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-      const sb = window.supabase.createClient(
-        'https://gyijpkukrxywjikjxxco.supabase.co',
-        'sb_publishable_rW8w1259hcuOaODOMaJgoQ_ShhlZLxl'
-      );
-    
-      async function loadItems() {
-        const { data, error } = await sb.from('items').select('*');
-        if (error) return console.error(error);
-        console.log('抓到的資料：', data);
-      }
-    
-      loadItems();
-    </script>
-  
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const sb = window.supabase.createClient(
+      'https://gyijpkukrxywjikjxxco.supabase.co',
+      'sb_publishable_rW8w1259hcuOaODOMaJgoQ_ShhlZLxl'
+    );
+  </script>
 </head>
 <body>
-
-  <!-- 背景飄雪畫布 -->
   <canvas id="snow-canvas"></canvas>
-
-  <!-- 背景音樂元素（預設靜音，點擊姓名框或傳送時自動淡入播放，支援兩首輪播）
-       【更換音樂教學】：請往下滑到程式區的「MUSIC_PLAYLIST」清單填入你的兩首 mp3 檔名或網址！ -->
   <audio id="bg-music" preload="auto"></audio>
-  
 
-  <!-- 右上角極簡「靜音 / 播放」圖示按鈕 -->
   <button id="music-toggle" class="music-toggle" type="button" aria-label="切換背景音樂">
     <i class="ri-volume-mute-line" id="music-icon"></i>
   </button>
 
-  <!-- 右下角手繪線條聖誕樹（管理員隱藏入口） -->
   <button id="admin-tree-btn" class="admin-tree-btn" type="button" aria-label="冬夜裝飾">
     <svg viewBox="0 0 64 76" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- 樹頂星光 -->
       <path d="M32 6L34.2 12.2L40.5 12.5L35.5 16.5L37.2 22.8L32 19L26.8 22.8L28.5 16.5L23.5 12.5L29.8 12.2L32 6Z"
             stroke="#D9A05B" stroke-width="1.8" stroke-linejoin="round" fill="rgba(217,160,91,0.28)" />
-      <!-- 手繪層次松樹線條 -->
       <path d="M32 22L18 39H26L14 55H24L11 66H53L40 55H50L38 39H46L32 22Z"
             stroke="#F7F1E3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="rgba(76,107,91,0.22)" />
-      <!-- 樹幹 -->
       <path d="M28 66V72H36V66" stroke="#F7F1E3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-      <!-- 暖光裝飾點 -->
       <circle cx="29" cy="43" r="1.8" fill="#D9A05B" />
       <circle cx="38" cy="50" r="1.8" fill="#D9A05B" />
       <circle cx="24" cy="58" r="1.8" fill="#D9A05B" />
     </svg>
   </button>
 
-  <!-- ===================================================================
-       【畫面 1】首頁入口（雪夜輸入框）
-       =================================================================== -->
   <section id="stage-entry" class="stage active">
     <div class="paper-card">
       <div class="entry-header">
-        <!-- 原創手繪信封與雪松插畫（純向量 SVG，縮放不失真） -->
         <svg class="entry-illustration" viewBox="0 0 140 94" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="16" y="22" width="108" height="62" rx="6" stroke="#2C2621" stroke-width="1.6" fill="#FFFDF8" />
           <path d="M16 26L70 59L124 26" stroke="#2C2621" stroke-width="1.5" stroke-linejoin="round" />
           <path d="M16 80L50 50" stroke="#2C2621" stroke-width="1.2" opacity="0.55" />
           <path d="M124 80L90 50" stroke="#2C2621" stroke-width="1.2" opacity="0.55" />
-          <!-- 蠟封火漆 -->
           <circle cx="70" cy="58" r="9.5" fill="#4C6B5B" stroke="#2C2621" stroke-width="1.4" />
           <circle cx="70" cy="58" r="6" stroke="#D9A05B" stroke-width="1" opacity="0.85" />
-          <!-- 頂部雪花星點 -->
           <circle cx="34" cy="11" r="1.8" fill="#D9A05B" />
           <circle cx="106" cy="13" r="1.5" fill="#4C6B5B" opacity="0.7" />
           <path d="M70 5V13M66 9H74" stroke="#D9A05B" stroke-width="1.4" stroke-linecap="round" />
         </svg>
-
         <h1 class="entry-title">冬夜來信</h1>
         <p class="entry-subtitle">wlter</p>
       </div>
@@ -944,9 +894,6 @@
     </div>
   </section>
 
-  <!-- ===================================================================
-       【畫面 2】第一階段：滑動式專屬祝福信（Scroll Reveal）
-       =================================================================== -->
   <section id="stage-letter" class="stage">
     <div class="letter-banner">
       <div class="recipient-tag" id="letter-recipient-tag">致 親愛的朋友</div>
@@ -973,9 +920,6 @@
     </div>
   </section>
 
-  <!-- ===================================================================
-       【畫面 3】第二階段：專屬回信
-       =================================================================== -->
   <section id="stage-reply" class="stage">
     <div class="paper-card">
       <div class="reply-header">
@@ -1001,9 +945,6 @@
     </div>
   </section>
 
-  <!-- ===================================================================
-       【畫面 4】第三階段：雪夜明信片牆（匿名祝福區）
-       =================================================================== -->
   <section id="stage-wall" class="stage">
     <div class="wall-top-bar">
       <div>
@@ -1047,9 +988,6 @@
     </div>
   </section>
 
-  <!-- ===================================================================
-       【全螢幕模式】散落桌面明信片牆（查看全部）
-       =================================================================== -->
   <div id="scatter-overlay" aria-hidden="true">
     <button type="button" id="scatter-back-btn" class="btn scatter-back-btn">
       <span>← 返回</span>
@@ -1059,9 +997,6 @@
     <p class="scatter-hint">拖曳明信片可自由排列・點擊放大閱讀・點空白處縮小</p>
   </div>
 
-  <!-- ===================================================================
-       【彈窗 1】編輯者驗證框（點擊右下角聖誕樹觸發）
-       =================================================================== -->
   <div id="admin-auth-modal" class="modal-overlay">
     <div class="modal-box" style="max-width: 340px; text-align: center;">
       <h3 style="margin-bottom: 14px; font-size: 1.1rem; letter-spacing: 0.14em;">冬夜密語</h3>
@@ -1079,9 +1014,6 @@
     </div>
   </div>
 
-  <!-- ===================================================================
-       【彈窗 2】後台管理面板
-       =================================================================== -->
   <div id="admin-dashboard-modal" class="modal-overlay">
     <div class="modal-box admin-modal-box">
       <div class="modal-header">
@@ -1100,7 +1032,6 @@
         <button type="button" class="admin-tab" data-tab="postcards">匿名牆管理</button>
       </div>
 
-      <!-- 分頁 1：祝福名單管理 -->
       <div id="panel-letters" class="admin-panel active">
         <form id="admin-letter-form" style="display: flex; flex-direction: column; gap: 10px; background: #FFFDF8; padding: 14px; border-radius: 10px; border: 1px dashed rgba(44,38,33,0.22);">
           <input type="hidden" id="edit-letter-id" />
@@ -1114,12 +1045,10 @@
         <div id="admin-letters-list" class="admin-list"></div>
       </div>
 
-      <!-- 分頁 2：私密回信箱 -->
       <div id="panel-replies" class="admin-panel">
         <div id="admin-replies-list" class="admin-list"></div>
       </div>
 
-      <!-- 分頁 3：匿名牆管理 -->
       <div id="panel-postcards" class="admin-panel">
         <div id="admin-postcards-list" class="admin-list"></div>
       </div>
@@ -1128,109 +1057,29 @@
 
   <div id="toast"></div>
 
-  <!-- ===================================================================
-       【程式邏輯區】Firebase 雲端串接 + 完整互動功能
-       =================================================================== -->
   <script type="module">
     /* =================================================================
-       【A. Firebase 雲端資料庫設定區】
-       -----------------------------------------------------------------
-       當你在 Firebase 建立好免費專案後，把網頁應用程式的 firebaseConfig
-       貼在下方對應欄位，並把 USE_FIREBASE 改成 true 即可正式上線！
-       （預設 false 時會自動啟用「本機演示模式」，讓你不用設定也能直接測試所有功能）
+       【A. Supabase 雲端資料庫設定區】
+       已使用你原本在 <head> 建立的 `sb` 連線（Supabase JS v2）。
+       資料表需求：
+         1. letters   (id, name, content, created_at)
+         2. replies   (id, name, message, created_at)
+         3. postcards (id, text, created_at)
        ================================================================= */
-    const USE_FIREBASE = false; // 上線時改成 true
-
-    const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT_ID.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
-    };
-
-    /* 【B. 管理者秘密驗證設定】
-       - ADMIN_KEYWORD：點擊右下角聖誕樹時輸入的入口文字（規格書預設 "Landy"）
-       - ADMIN_AUTH_EMAIL / PASSWORD：啟用 Firebase 時，背景自動登入的管理者帳號 */
+    const USE_SUPABASE = true;
     const ADMIN_KEYWORD = "Landy";
-    const ADMIN_AUTH_EMAIL = "landy-admin@example.com";
-    const ADMIN_AUTH_PASSWORD = "YOUR_STRONG_ADMIN_PASSWORD";
-
-    /* 【C. 查無姓名預設祝福文案】 */
     const DEFAULT_LETTER_TEXT = "聖誕節快樂，願接下來新的一年都有美好的事物發生。";
-
-    /* 【D. 散落桌面最多渲染張數（保護手機效能）】 */
     const MAX_SCATTER_CARDS = 45;
 
-    // -----------------------------------------------------------------
-    // Firebase 動態載入（僅在 USE_FIREBASE === true 時啟用）
-    // -----------------------------------------------------------------
-    let fb = null;
-    async function initFirebaseIfNeeded() {
-      if (!USE_FIREBASE) return;
-      const [{ initializeApp }, authMod, fsMod] = await Promise.all([
-        import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
-        import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
-        import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
-      ]);
-      const app = initializeApp(firebaseConfig);
-      fb = {
-        auth: authMod.getAuth(app),
-        db: fsMod.getFirestore(app),
-        signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
-        collection: fsMod.collection,
-        query: fsMod.query,
-        where: fsMod.where,
-        orderBy: fsMod.orderBy,
-        limit: fsMod.limit,
-        getDocs: fsMod.getDocs,
-        addDoc: fsMod.addDoc,
-        doc: fsMod.doc,
-        updateDoc: fsMod.updateDoc,
-        deleteDoc: fsMod.deleteDoc,
-        serverTimestamp: fsMod.serverTimestamp
-      };
-    }
-
-    // -----------------------------------------------------------------
-    // 本機演示模式資料存取（未接上 Firebase 前，資料存於瀏覽器 localStorage）
-    // -----------------------------------------------------------------
     const LOCAL_KEYS = {
       letters: "wlter_demo_letters",
       replies: "wlter_demo_replies",
       postcards: "wlter_demo_postcards"
     };
 
-    function seedDemoData() {
-      if (!localStorage.getItem(LOCAL_KEYS.letters)) {
-        localStorage.setItem(LOCAL_KEYS.letters, JSON.stringify([
-          {
-            id: "demo-1",
-            name: "Landy",
-            content: "謝謝你在冬夜裡打開這封信。\n\n這一年或許有許多忙碌與轉折，但很慶幸能一起走到年末。\n\n願你新的一年平安、溫暖，也記得偶爾停下來看看夜空的雪。"
-          }
-        ]));
-      }
-      if (!localStorage.getItem(LOCAL_KEYS.postcards)) {
-        localStorage.setItem(LOCAL_KEYS.postcards, JSON.stringify([
-          { id: "p1", text: "願所有溫柔的人都被世界溫柔以待。", createdAt: Date.now() - 3600000 * 5 },
-          { id: "p2", text: "聖誕快樂！希望明年的我們都比今年更自由。", createdAt: Date.now() - 3600000 * 3 },
-          { id: "p3", text: "冬夜很冷，記得多穿一點，吃點熱呼呼的晚餐。", createdAt: Date.now() - 3600000 }
-        ]));
-      }
-      if (!localStorage.getItem(LOCAL_KEYS.replies)) {
-        localStorage.setItem(LOCAL_KEYS.replies, JSON.stringify([]));
-      }
-    }
-    seedDemoData();
-
     const readLocal = (key) => JSON.parse(localStorage.getItem(key) || "[]");
     const writeLocal = (key, data) => localStorage.setItem(key, JSON.stringify(data));
 
-    // -----------------------------------------------------------------
-    // 通用工具：輕量提示訊息 & 時間格式
-    // -----------------------------------------------------------------
     const toastEl = document.getElementById("toast");
     let toastTimer = null;
     function showToast(msg) {
@@ -1242,7 +1091,8 @@
 
     function formatShortTime(ts) {
       if (!ts) return "剛剛";
-      const d = ts.toDate ? ts.toDate() : new Date(ts);
+      const d = new Date(ts);
+      if (Number.isNaN(d.getTime())) return "剛剛";
       const m = String(d.getMonth() + 1).padStart(2, "0");
       const day = String(d.getDate()).padStart(2, "0");
       const hh = String(d.getHours()).padStart(2, "0");
@@ -1250,27 +1100,28 @@
       return `${m}/${day} ${hh}:${mm}`;
     }
 
-    // -----------------------------------------------------------------
-    // 資料存取層（自動切換 Firebase 或本機演示模式）
-    // -----------------------------------------------------------------
+    function normalizeRow(row) {
+      return { ...row, createdAt: row.createdAt || row.created_at || Date.now() };
+    }
+
     async function fetchLetterByExactName(cleanName) {
-      if (USE_FIREBASE && fb) {
-        const q = fb.query(
-          fb.collection(fb.db, "letters"),
-          fb.where("name", "==", cleanName),
-          fb.limit(1)
-        );
-        const snap = await fb.getDocs(q);
-        if (snap.empty) return null;
-        return { id: snap.docs[0].id, ...snap.docs[0].data() };
+      if (USE_SUPABASE && typeof sb !== "undefined") {
+        const { data, error } = await sb.from("letters").select("*").eq("name", cleanName).limit(1);
+        if (error) {
+          console.error("Supabase fetchLetterByExactName:", error);
+          showToast("讀取祝福信失敗，請確認 Supabase letters 表");
+        } else if (data && data.length > 0) {
+          return normalizeRow(data[0]);
+        }
       }
       return readLocal(LOCAL_KEYS.letters).find((l) => l.name.trim() === cleanName) || null;
     }
 
     async function fetchAllLettersAdmin() {
-      if (USE_FIREBASE && fb) {
-        const snap = await fb.getDocs(fb.collection(fb.db, "letters"));
-        return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      if (USE_SUPABASE && typeof sb !== "undefined") {
+        const { data, error } = await sb.from("letters").select("*").order("created_at", { ascending: false });
+        if (!error && Array.isArray(data)) return data.map(normalizeRow);
+        if (error) console.error("Supabase fetchAllLettersAdmin:", error);
       }
       return readLocal(LOCAL_KEYS.letters);
     }
@@ -1278,16 +1129,14 @@
     async function saveLetterAdmin(id, name, content) {
       const cleanName = name.trim();
       const cleanContent = content.trim();
-      if (USE_FIREBASE && fb) {
+      if (USE_SUPABASE && typeof sb !== "undefined") {
         if (id) {
-          await fb.updateDoc(fb.doc(fb.db, "letters", id), { name: cleanName, content: cleanContent });
-        } else {
-          await fb.addDoc(fb.collection(fb.db, "letters"), {
-            name: cleanName,
-            content: cleanContent,
-            createdAt: fb.serverTimestamp()
-          });
+          const { error } = await sb.from("letters").update({ name: cleanName, content: cleanContent }).eq("id", id);
+          if (error) throw error;
+          return;
         }
+        const { error } = await sb.from("letters").insert([{ name: cleanName, content: cleanContent }]);
+        if (error) throw error;
         return;
       }
       const list = readLocal(LOCAL_KEYS.letters);
@@ -1301,58 +1150,49 @@
     }
 
     async function deleteLetterAdmin(id) {
-      if (USE_FIREBASE && fb) {
-        await fb.deleteDoc(fb.doc(fb.db, "letters", id));
+      if (USE_SUPABASE && typeof sb !== "undefined") {
+        const { error } = await sb.from("letters").delete().eq("id", id);
+        if (error) throw error;
         return;
       }
       writeLocal(LOCAL_KEYS.letters, readLocal(LOCAL_KEYS.letters).filter((i) => i.id !== id));
     }
 
     async function submitReply(name, message) {
-      if (USE_FIREBASE && fb) {
-        await fb.addDoc(fb.collection(fb.db, "replies"), {
-          name: name.trim(),
-          message: message.trim(),
-          createdAt: fb.serverTimestamp()
-        });
+      const payload = { name: name.trim(), message: message.trim() };
+      if (USE_SUPABASE && typeof sb !== "undefined") {
+        const { error } = await sb.from("replies").insert([payload]);
+        if (error) throw error;
         return;
       }
       const list = readLocal(LOCAL_KEYS.replies);
-      list.unshift({ id: "r-" + Date.now(), name: name.trim(), message: message.trim(), createdAt: Date.now() });
+      list.unshift({ id: "r-" + Date.now(), ...payload, createdAt: Date.now() });
       writeLocal(LOCAL_KEYS.replies, list);
     }
 
     async function fetchAllRepliesAdmin() {
-      if (USE_FIREBASE && fb) {
-        const q = fb.query(fb.collection(fb.db, "replies"), fb.orderBy("createdAt", "desc"));
-        const snap = await fb.getDocs(q);
-        return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      if (USE_SUPABASE && typeof sb !== "undefined") {
+        const { data, error } = await sb.from("replies").select("*").order("created_at", { ascending: false });
+        if (!error && Array.isArray(data)) return data.map(normalizeRow);
+        if (error) console.error("Supabase fetchAllRepliesAdmin:", error);
       }
       return readLocal(LOCAL_KEYS.replies);
     }
 
     async function fetchPostcards(maxCount = MAX_SCATTER_CARDS) {
-      if (USE_FIREBASE && fb) {
-        const q = fb.query(
-          fb.collection(fb.db, "postcards"),
-          fb.orderBy("createdAt", "desc"),
-          fb.limit(maxCount)
-        );
-        const snap = await fb.getDocs(q);
-        return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      if (USE_SUPABASE && typeof sb !== "undefined") {
+        const { data, error } = await sb.from("postcards").select("*").order("created_at", { ascending: false }).limit(maxCount);
+        if (!error && Array.isArray(data)) return data.map(normalizeRow);
+        if (error) console.error("Supabase fetchPostcards:", error);
       }
-      return readLocal(LOCAL_KEYS.postcards)
-        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
-        .slice(0, maxCount);
+      return readLocal(LOCAL_KEYS.postcards).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, maxCount);
     }
 
     async function submitPostcard(text) {
       const clean = text.trim().slice(0, 30);
-      if (USE_FIREBASE && fb) {
-        await fb.addDoc(fb.collection(fb.db, "postcards"), {
-          text: clean,
-          createdAt: fb.serverTimestamp()
-        });
+      if (USE_SUPABASE && typeof sb !== "undefined") {
+        const { error } = await sb.from("postcards").insert([{ text: clean }]);
+        if (error) throw error;
         return;
       }
       const list = readLocal(LOCAL_KEYS.postcards);
@@ -1361,50 +1201,32 @@
     }
 
     async function deletePostcardAdmin(id) {
-      if (USE_FIREBASE && fb) {
-        await fb.deleteDoc(fb.doc(fb.db, "postcards", id));
+      if (USE_SUPABASE && typeof sb !== "undefined") {
+        const { error } = await sb.from("postcards").delete().eq("id", id);
+        if (error) throw error;
         return;
       }
       writeLocal(LOCAL_KEYS.postcards, readLocal(LOCAL_KEYS.postcards).filter((i) => i.id !== id));
     }
 
-    // -----------------------------------------------------------------
-    // 背景音樂控制（兩首 mp3 輪播・預設靜音，點擊輸入框或傳送時淡入播放）
-    // -----------------------------------------------------------------
-    /* 【更換音樂教學】：
-       把下方兩首的檔名（或線上 mp3 網址）填進雙引號 "" 裡面即可！
-       例如：
-         "music1.mp3",
-         "music2.mp3"
-       播完第 1 首會自動接著播第 2 首，播完第 2 首會自動回到第 1 首無限輪播。 */
-    const MUSIC_PLAYLIST = [
-      "christmas-1.mp3",   // 第 1 首 mp3 檔名或網址（例如 "music1.mp3"）
-      "christmas-2.mp3"    // 第 2 首 mp3 檔名或網址（例如 "music2.mp3"）
-    ].filter((url) => url.trim() !== "");
-
+    const MUSIC_PLAYLIST = ["christmas-1.mp3", "christmas-2.mp3"].filter((u) => u.trim() !== "");
     const bgMusic = document.getElementById("bg-music");
     const musicToggle = document.getElementById("music-toggle");
     const musicIcon = document.getElementById("music-icon");
-    let currentTrackIndex = 0;
-    let musicPlaying = false;
-    let musicAutoTried = false;
+    let currentTrackIndex = 0, musicPlaying = false, musicAutoTried = false;
 
     function updateMusicIcon() {
       musicIcon.className = musicPlaying ? "ri-volume-up-line" : "ri-volume-mute-line";
     }
-
     function loadTrack(index) {
       if (!MUSIC_PLAYLIST.length) return;
       currentTrackIndex = index % MUSIC_PLAYLIST.length;
       bgMusic.src = MUSIC_PLAYLIST[currentTrackIndex];
       bgMusic.load();
     }
-
     function fadeInMusic(isAutoNext = false) {
-      if (!MUSIC_PLAYLIST.length) return; // 尚未填入音樂檔案時安靜跳過
-      if (!bgMusic.getAttribute("src")) {
-        loadTrack(currentTrackIndex);
-      }
+      if (!MUSIC_PLAYLIST.length) return;
+      if (!bgMusic.getAttribute("src")) loadTrack(currentTrackIndex);
       bgMusic.volume = isAutoNext ? 0.45 : 0;
       bgMusic.play().then(() => {
         musicPlaying = true;
@@ -1419,58 +1241,35 @@
         }
       }).catch(() => {});
     }
-
-    // 當前歌曲播完時，自動切換到下一首並輪播
     bgMusic.addEventListener("ended", () => {
       if (!MUSIC_PLAYLIST.length) return;
       loadTrack(currentTrackIndex + 1);
       fadeInMusic(true);
     });
-
     musicToggle.addEventListener("click", () => {
       if (!MUSIC_PLAYLIST.length) {
         showToast("尚未放入音樂檔案，請於 MUSIC_PLAYLIST 加入兩首 mp3");
         return;
       }
-      if (musicPlaying) {
-        bgMusic.pause();
-        musicPlaying = false;
-      } else {
-        fadeInMusic();
-      }
+      if (musicPlaying) { bgMusic.pause(); musicPlaying = false; } else { fadeInMusic(); }
       updateMusicIcon();
     });
-
     function triggerFirstMusicFadeIn() {
-      if (!musicAutoTried) {
-        musicAutoTried = true;
-        fadeInMusic();
-      }
+      if (!musicAutoTried) { musicAutoTried = true; fadeInMusic(); }
     }
 
-    // -----------------------------------------------------------------
-    // 頁面狀態保留機制（sessionStorage：重新整理不會被踢回首頁）
-    // -----------------------------------------------------------------
     const SESSION_NAME_KEY = "wlter_user_name";
     const SESSION_STAGE_KEY = "wlter_user_stage";
-
     function switchStage(stageId) {
       document.querySelectorAll(".stage").forEach((s) => s.classList.remove("active"));
       const target = document.getElementById(stageId);
-      if (target) {
-        target.classList.add("active");
-        window.scrollTo({ top: 0, behavior: "instant" });
-      }
+      if (target) { target.classList.add("active"); window.scrollTo({ top: 0, behavior: "instant" }); }
       sessionStorage.setItem(SESSION_STAGE_KEY, stageId);
     }
 
-    // -----------------------------------------------------------------
-    // 飄雪畫布動畫
-    // -----------------------------------------------------------------
     const snowCanvas = document.getElementById("snow-canvas");
     const ctx = snowCanvas.getContext("2d");
     let snowflakes = [];
-
     function resizeSnow() {
       snowCanvas.width = window.innerWidth;
       snowCanvas.height = window.innerHeight;
@@ -1483,24 +1282,15 @@
         drift: Math.random() * 0.6 - 0.3
       }));
     }
-
     function drawSnow() {
       ctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
       ctx.fillStyle = "rgba(247, 241, 227, 0.85)";
       ctx.beginPath();
-      for (const f of snowflakes) {
-        ctx.moveTo(f.x, f.y);
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      }
+      for (const f of snowflakes) { ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); }
       ctx.fill();
-
       for (const f of snowflakes) {
-        f.y += f.d;
-        f.x += f.drift + Math.sin(f.y * 0.01) * 0.25;
-        if (f.y > snowCanvas.height + 5) {
-          f.y = -6;
-          f.x = Math.random() * snowCanvas.width;
-        }
+        f.y += f.d; f.x += f.drift + Math.sin(f.y * 0.01) * 0.25;
+        if (f.y > snowCanvas.height + 5) { f.y = -6; f.x = Math.random() * snowCanvas.width; }
         if (f.x > snowCanvas.width + 5) f.x = -5;
         if (f.x < -5) f.x = snowCanvas.width + 5;
       }
@@ -1510,9 +1300,6 @@
     resizeSnow();
     drawSnow();
 
-    // -----------------------------------------------------------------
-    // 第一階段：專屬祝福信渲染與滑動漸顯（Scroll Reveal）
-    // -----------------------------------------------------------------
     const letterContainer = document.getElementById("letter-paragraphs");
     const letterRecipientTag = document.getElementById("letter-recipient-tag");
     const letterSignoff = document.getElementById("letter-signoff");
@@ -1523,42 +1310,24 @@
       letterRecipientTag.textContent = `致 ${cleanName}`;
       letterContainer.innerHTML = "";
       letterSignoff.classList.remove("is-visible");
-
       const found = await fetchLetterByExactName(cleanName);
       const rawText = found ? found.content : DEFAULT_LETTER_TEXT;
-      const paragraphs = rawText
-        .split(/\n\s*\n|\n/)
-        .map((p) => p.trim())
-        .filter(Boolean);
-
+      const paragraphs = rawText.split(/\n\s*\n|\n/).map((p) => p.trim()).filter(Boolean);
       paragraphs.forEach((text) => {
         const p = document.createElement("p");
         p.className = "letter-para";
         p.textContent = text;
         letterContainer.appendChild(p);
       });
-
       if (revealObserver) revealObserver.disconnect();
       revealObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-            } else {
-              entry.target.classList.remove("is-visible");
-            }
-          });
-        },
+        (entries) => entries.forEach((entry) => entry.target.classList.toggle("is-visible", entry.isIntersecting)),
         { threshold: 0.35, rootMargin: "-12% 0px -12% 0px" }
       );
-
       letterContainer.querySelectorAll(".letter-para").forEach((el) => revealObserver.observe(el));
       revealObserver.observe(letterSignoff);
     }
 
-    // -----------------------------------------------------------------
-    // 第三階段：雪夜明信片牆渲染
-    // -----------------------------------------------------------------
     const postcardTrack = document.getElementById("postcard-track");
     async function renderPostcardWall() {
       const cards = await fetchPostcards(MAX_SCATTER_CARDS);
@@ -1570,24 +1339,17 @@
       cards.forEach((card, idx) => {
         const el = document.createElement("article");
         el.className = "postcard-item";
-        const tilt = ((idx % 3) - 1) * 1.1;
-        el.style.transform = `rotate(${tilt}deg)`;
+        el.style.transform = `rotate(${((idx % 3) - 1) * 1.1}deg)`;
         el.innerHTML = `
           <div class="postcard-stamp"><i class="ri-snowflake-line"></i></div>
           <p class="postcard-text"></p>
-          <div class="postcard-meta">
-            <span>匿名旅人</span>
-            <span>${formatShortTime(card.createdAt)}</span>
-          </div>
+          <div class="postcard-meta"><span>匿名旅人</span><span>${formatShortTime(card.createdAt)}</span></div>
         `;
         el.querySelector(".postcard-text").textContent = card.text;
         postcardTrack.appendChild(el);
       });
     }
 
-    // -----------------------------------------------------------------
-    // 全螢幕散落桌面模式（安全邊界、拖曳、點擊放大、點空白縮小）
-    // -----------------------------------------------------------------
     const scatterOverlay = document.getElementById("scatter-overlay");
     const scatterCanvas = document.getElementById("scatter-canvas");
     const scatterBackdrop = document.getElementById("scatter-backdrop");
@@ -1597,7 +1359,6 @@
       document.querySelectorAll(".scatter-card.zoomed").forEach((c) => c.classList.remove("zoomed"));
       scatterBackdrop.classList.remove("active");
     }
-
     scatterBackdrop.addEventListener("click", closeZoomedScatterCard);
     document.getElementById("scatter-back-btn").addEventListener("click", () => {
       closeZoomedScatterCard();
@@ -1608,26 +1369,20 @@
       scatterOverlay.classList.add("active");
       scatterCanvas.innerHTML = "";
       const cards = await fetchPostcards(MAX_SCATTER_CARDS);
-
       const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
       const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
       const cardW = vw < 600 ? Math.min(vw * 0.46, 178) : 210;
       const cardH = vw < 600 ? 124 : 142;
-      // 安全邊界：避開左上角「← 返回」按鈕、右下角聖誕樹與四周邊緣
-      const safeLeft = 18;
-      const safeTop = 74;
+      const safeLeft = 18, safeTop = 74;
       const safeRight = Math.max(safeLeft + 16, vw - cardW - 18);
       const safeBottom = Math.max(safeTop + 16, vh - cardH - 76);
 
       cards.forEach((card) => {
         const el = document.createElement("div");
         el.className = "scatter-card";
-        const x = safeLeft + Math.random() * (safeRight - safeLeft);
-        const y = safeTop + Math.random() * (safeBottom - safeTop);
-        const rot = (Math.random() - 0.5) * 20;
-        el.style.left = `${x}px`;
-        el.style.top = `${y}px`;
-        el.style.transform = `rotate(${rot}deg)`;
+        el.style.left = `${safeLeft + Math.random() * (safeRight - safeLeft)}px`;
+        el.style.top = `${safeTop + Math.random() * (safeBottom - safeTop)}px`;
+        el.style.transform = `rotate(${(Math.random() - 0.5) * 20}deg)`;
         el.style.zIndex = String(++topZ);
         el.innerHTML = `
           <div class="postcard-stamp"><i class="ri-snowflake-line"></i></div>
@@ -1635,96 +1390,65 @@
           <div class="postcard-meta"><span>匿名</span><span>${formatShortTime(card.createdAt)}</span></div>
         `;
         el.querySelector(".postcard-text").textContent = card.text;
-
-        // 支援滑鼠與手指拖移 + 輕點放大
-        let dragging = false;
-        let moved = false;
-        let startX = 0, startY = 0, origX = 0, origY = 0;
-
+        let dragging = false, moved = false, startX = 0, startY = 0, origX = 0, origY = 0;
         el.addEventListener("pointerdown", (e) => {
           if (el.classList.contains("zoomed")) return;
-          dragging = true;
-          moved = false;
-          startX = e.clientX;
-          startY = e.clientY;
-          origX = parseFloat(el.style.left) || 0;
-          origY = parseFloat(el.style.top) || 0;
-          el.style.zIndex = String(++topZ);
-          el.setPointerCapture(e.pointerId);
+          dragging = true; moved = false; startX = e.clientX; startY = e.clientY;
+          origX = parseFloat(el.style.left) || 0; origY = parseFloat(el.style.top) || 0;
+          el.style.zIndex = String(++topZ); el.setPointerCapture(e.pointerId);
         });
-
         el.addEventListener("pointermove", (e) => {
           if (!dragging) return;
-          const dx = e.clientX - startX;
-          const dy = e.clientY - startY;
+          const dx = e.clientX - startX, dy = e.clientY - startY;
           if (Math.hypot(dx, dy) > 6) moved = true;
-          el.style.left = `${origX + dx}px`;
-          el.style.top = `${origY + dy}px`;
+          el.style.left = `${origX + dx}px`; el.style.top = `${origY + dy}px`;
         });
-
         el.addEventListener("pointerup", (e) => {
           if (!dragging) return;
           dragging = false;
           try { el.releasePointerCapture(e.pointerId); } catch (_) {}
-          if (!moved) {
-            closeZoomedScatterCard();
-            el.classList.add("zoomed");
-            scatterBackdrop.classList.add("active");
-          }
+          if (!moved) { closeZoomedScatterCard(); el.classList.add("zoomed"); scatterBackdrop.classList.add("active"); }
         });
-
         scatterCanvas.appendChild(el);
       });
     }
-
     document.getElementById("open-scatter-btn").addEventListener("click", openScatterMode);
 
-    // -----------------------------------------------------------------
-    // 前台事件綁定
-    // -----------------------------------------------------------------
     const nameInput = document.getElementById("name-input");
     nameInput.addEventListener("focus", triggerFirstMusicFadeIn);
-
     document.getElementById("entry-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       triggerFirstMusicFadeIn();
       const cleanName = nameInput.value.trim();
       if (!cleanName) return;
-
       sessionStorage.setItem(SESSION_NAME_KEY, cleanName);
       await loadAndRenderLetter(cleanName);
       switchStage("stage-letter");
     });
 
     document.getElementById("to-reply-btn").addEventListener("click", () => switchStage("stage-reply"));
-    document.getElementById("skip-to-wall-btn").addEventListener("click", async () => {
-      await renderPostcardWall();
-      switchStage("stage-wall");
-    });
-
-    document.getElementById("reply-skip-btn").addEventListener("click", async () => {
-      await renderPostcardWall();
-      switchStage("stage-wall");
-    });
+    document.getElementById("skip-to-wall-btn").addEventListener("click", async () => { await renderPostcardWall(); switchStage("stage-wall"); });
+    document.getElementById("reply-skip-btn").addEventListener("click", async () => { await renderPostcardWall(); switchStage("stage-wall"); });
 
     document.getElementById("reply-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const msg = document.getElementById("reply-textarea").value.trim();
       const userName = sessionStorage.getItem(SESSION_NAME_KEY) || "未填寫";
-      if (!msg) {
-        showToast("寫點什麼再寄出，或直接按「略過」喔");
+      if (!msg) { showToast("寫點什麼再寄出，或直接按「略過」喔"); return; }
+      try {
+        await submitReply(userName, msg);
+      } catch (err) {
+        console.error(err);
+        showToast("回信送出失敗，請確認 Supabase replies 資料表與權限");
         return;
       }
-      await submitReply(userName, msg);
       document.getElementById("reply-textarea").value = "";
       showToast("已將你的回信悄悄寄給 Landy");
       await renderPostcardWall();
       switchStage("stage-wall");
     });
 
-    document.getElementById("back-to-entry-btn").addEventListener("click", () => {
-      switchStage("stage-entry");
-    });
+    document.getElementById("back-to-entry-btn").addEventListener("click", () => switchStage("stage-entry"));
 
     const postcardInput = document.getElementById("postcard-input");
     const charCounter = document.getElementById("char-counter");
@@ -1738,11 +1462,14 @@
       e.preventDefault();
       const text = postcardInput.value.trim();
       if (!text) return;
-      if (text.length > 30) {
-        showToast("請精簡在 30 字以內");
+      if (text.length > 30) { showToast("請精簡在 30 字以內"); return; }
+      try {
+        await submitPostcard(text);
+      } catch (err) {
+        console.error(err);
+        showToast("發送失敗，請確認 Supabase postcards 資料表與權限");
         return;
       }
-      await submitPostcard(text);
       postcardInput.value = "";
       charCounter.textContent = "0 / 30";
       charCounter.classList.remove("limit");
@@ -1750,9 +1477,6 @@
       await renderPostcardWall();
     });
 
-    // -----------------------------------------------------------------
-    // Landy 後台隱藏入口與管理功能
-    // -----------------------------------------------------------------
     const adminAuthModal = document.getElementById("admin-auth-modal");
     const adminDashboardModal = document.getElementById("admin-dashboard-modal");
     const adminPassInput = document.getElementById("admin-pass-input");
@@ -1762,40 +1486,21 @@
       adminAuthModal.classList.add("active");
       setTimeout(() => adminPassInput.focus(), 80);
     });
-
-    adminAuthModal.addEventListener("click", (e) => {
-      if (e.target === adminAuthModal) adminAuthModal.classList.remove("active");
-    });
+    adminAuthModal.addEventListener("click", (e) => { if (e.target === adminAuthModal) adminAuthModal.classList.remove("active"); });
 
     document.getElementById("admin-auth-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const pass = adminPassInput.value.trim();
-      if (pass !== ADMIN_KEYWORD) {
-        // 錯誤時無聲關閉，不暴露 hint
-        adminAuthModal.classList.remove("active");
-        return;
-      }
-
-      if (USE_FIREBASE && fb) {
-        try {
-          await fb.signInWithEmailAndPassword(fb.auth, ADMIN_AUTH_EMAIL, ADMIN_AUTH_PASSWORD);
-        } catch (err) {
-          showToast("Firebase 管理者登入失敗，請檢查帳密設定");
-          return;
-        }
-      }
-
+      if (pass !== ADMIN_KEYWORD) { adminAuthModal.classList.remove("active"); return; }
       adminAuthModal.classList.remove("active");
-      document.getElementById("admin-mode-hint").textContent = USE_FIREBASE
-        ? "目前連線狀態：Firebase 雲端資料庫"
-        : "目前為本機演示模式（完成 Firebase 設定並改為 true 即可雲端同步）";
+      document.getElementById("admin-mode-hint").textContent = USE_SUPABASE
+        ? "目前連線狀態：Supabase 雲端資料庫"
+        : "目前為本機演示模式";
       adminDashboardModal.classList.add("active");
       await refreshAdminAll();
     });
 
-    document.getElementById("close-admin-btn").addEventListener("click", () => {
-      adminDashboardModal.classList.remove("active");
-    });
+    document.getElementById("close-admin-btn").addEventListener("click", () => adminDashboardModal.classList.remove("active"));
 
     document.querySelectorAll(".admin-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
@@ -1807,13 +1512,7 @@
     });
 
     async function refreshAdminAll() {
-      const [letters, replies, postcards] = await Promise.all([
-        fetchAllLettersAdmin(),
-        fetchAllRepliesAdmin(),
-        fetchPostcards(100)
-      ]);
-
-      // 1. 祝福名單列表
+      const [letters, replies, postcards] = await Promise.all([fetchAllLettersAdmin(), fetchAllRepliesAdmin(), fetchPostcards(100)]);
       const lWrap = document.getElementById("admin-letters-list");
       lWrap.innerHTML = "";
       letters.forEach((item) => {
@@ -1847,7 +1546,6 @@
         lWrap.appendChild(div);
       });
 
-      // 2. 私密回信箱
       const rWrap = document.getElementById("admin-replies-list");
       rWrap.innerHTML = replies.length ? "" : `<p style="color:var(--ink-muted); font-size:0.9rem;">目前還沒有收到回信。</p>`;
       replies.forEach((item) => {
@@ -1865,7 +1563,6 @@
         rWrap.appendChild(div);
       });
 
-      // 3. 匿名牆管理
       const pWrap = document.getElementById("admin-postcards-list");
       pWrap.innerHTML = postcards.length ? "" : `<p style="color:var(--ink-muted); font-size:0.9rem;">目前沒有匿名明信片。</p>`;
       postcards.forEach((item) => {
@@ -1900,27 +1597,25 @@
       const id = document.getElementById("edit-letter-id").value;
       const name = document.getElementById("admin-letter-name").value;
       const content = document.getElementById("admin-letter-content").value;
-      await saveLetterAdmin(id, name, content);
+      try {
+        await saveLetterAdmin(id, name, content);
+      } catch (err) {
+        console.error(err);
+        showToast("儲存失敗，請確認 Supabase letters 資料表與權限");
+        return;
+      }
       document.getElementById("cancel-edit-letter-btn").click();
       showToast(id ? "已更新祝福信件" : "已新增祝福名單");
       await refreshAdminAll();
     });
 
-    // -----------------------------------------------------------------
-    // 初始化：啟動 Firebase 並還原 sessionStorage 狀態
-    // -----------------------------------------------------------------
     (async function boot() {
-      await initFirebaseIfNeeded();
       const savedName = sessionStorage.getItem(SESSION_NAME_KEY);
       const savedStage = sessionStorage.getItem(SESSION_STAGE_KEY);
-
       if (savedName && savedStage && savedStage !== "stage-entry") {
         nameInput.value = savedName;
-        if (savedStage === "stage-letter") {
-          await loadAndRenderLetter(savedName);
-        } else if (savedStage === "stage-wall") {
-          await renderPostcardWall();
-        }
+        if (savedStage === "stage-letter") await loadAndRenderLetter(savedName);
+        else if (savedStage === "stage-wall") await renderPostcardWall();
         switchStage(savedStage);
       }
     })();
