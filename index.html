@@ -820,6 +820,22 @@
       .scatter-card { width: 175px; min-height: 112px; padding: 12px; font-size: 0.92rem; }
     }
   </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      const sb = window.supabase.createClient(
+        'https://gyijpkukrxywjikjxxco.supabase.co',
+        'sb_publishable_rW8w1259hcuOaODOMaJgoQ_ShhlZLxl'
+      );
+    
+      async function loadItems() {
+        const { data, error } = await sb.from('items').select('*');
+        if (error) return console.error(error);
+        console.log('抓到的資料：', data);
+      }
+    
+      loadItems();
+    </script>
+  
 </head>
 <body>
 
