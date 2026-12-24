@@ -1537,12 +1537,17 @@
           document.getElementById("save-letter-btn").textContent = "儲存修改";
           document.getElementById("cancel-edit-letter-btn").style.display = "inline-flex";
         });
-        div.querySelector(".del-btn").addEventListener("click", async () => {
-          if (confirm(`確定要刪除「${item.name}」的信件嗎？`)) {
-            await deleteLetterAdmin(item.id);
-            await refreshAdminAll();
-          }
-        });
+       div.querySelector(".del-btn").addEventListener("click", async () => {
+        if (!confirm(`確定要刪除「${item.name}」的信件嗎？`)) return;
+        try {
+          await deleteLetterAdmin(item.id);
+          showToast("已刪除信件");
+          await refreshAdminAll();
+        } catch (err) {
+          console.error(err);
+          showToast("刪除失敗，請確認 Supabase letters 的 DELETE 權限");
+        }
+      });
         lWrap.appendChild(div);
       });
 
@@ -1577,13 +1582,16 @@
         `;
         div.querySelector(".admin-item-content").textContent = item.text;
         div.querySelector(".del-btn").addEventListener("click", async () => {
+        try {
           await deletePostcardAdmin(item.id);
+          showToast("已刪除明信片");
           await refreshAdminAll();
           await renderPostcardWall();
-        });
-        pWrap.appendChild(div);
+        } catch (err) {
+          console.error(err);
+          showToast("刪除失敗，請確認 Supabase postcards 的 DELETE 權限");
+        }
       });
-    }
 
     document.getElementById("cancel-edit-letter-btn").addEventListener("click", () => {
       document.getElementById("edit-letter-id").value = "";
